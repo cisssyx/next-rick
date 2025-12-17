@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import type { Character } from '@/types/rick-and-morty';
+import type { Character } from '@/types/characters';
 import { cn } from '@/lib/utils';
 
 interface CharacterCardProps {
@@ -34,7 +34,6 @@ export function CharacterCard({ character }: CharacterCardProps) {
           className="object-cover transition-transform duration-300 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60" />
         <Badge
           className={cn(
             'absolute right-2 top-2 border',

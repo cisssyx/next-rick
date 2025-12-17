@@ -4,9 +4,10 @@ import { X, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { StatusFilter } from './StatusFilter';
 import { GenderFilter } from './GenderFilter';
-import { useCharacterStore } from '@/stores/character-store';
-import type { CharacterStatus, CharacterGender } from '@/types/rick-and-morty';
+
 import { cn } from '@/lib/utils';
+import { CharacterGender, CharacterStatus } from '@/types/characters';
+import { useCharacterStore } from '@/stores';
 
 interface FilterBarProps {
   status: string;
@@ -28,16 +29,20 @@ export function FilterBar({
   const { viewMode, setViewMode } = useCharacterStore();
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 backdrop-blur-sm">
+    <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-card p-4">
       {/* Filters Section */}
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <label className="text-sm font-medium text-zinc-400">Status:</label>
+          <label className="text-sm font-medium text-muted-foreground">
+            Status:
+          </label>
           <StatusFilter value={status} onChange={onStatusChange} />
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="text-sm font-medium text-zinc-400">Gender:</label>
+          <label className="text-sm font-medium text-muted-foreground">
+            Gender:
+          </label>
           <GenderFilter value={gender} onChange={onGenderChange} />
         </div>
 
@@ -46,7 +51,7 @@ export function FilterBar({
             variant="outline"
             size="sm"
             onClick={onClearFilters}
-            className="border-zinc-700 bg-zinc-800 text-zinc-300 hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-400"
+            className="border-border bg-secondary text-foreground hover:border-destructive/50 hover:bg-destructive/10 hover:text-destructive"
           >
             <X className="mr-1 size-4" />
             Clear Filters
@@ -55,16 +60,16 @@ export function FilterBar({
       </div>
 
       {/* View Mode Toggle */}
-      <div className="flex items-center gap-1 rounded-lg border border-zinc-700 bg-zinc-800/50 p-1">
+      <div className="flex items-center gap-1 rounded-lg border border-border bg-secondary p-1">
         <Button
           variant="ghost"
           size="sm"
           onClick={() => setViewMode('grid')}
           className={cn(
-            'h-8 w-8 p-0',
+            'size-8 p-0',
             viewMode === 'grid'
-              ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 hover:text-emerald-300'
-              : 'text-zinc-400 hover:bg-zinc-700 hover:text-zinc-300'
+              ? 'bg-primary/20 text-primary hover:bg-primary/30 hover:text-primary'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
           )}
           title="Grid View"
         >
@@ -75,10 +80,10 @@ export function FilterBar({
           size="sm"
           onClick={() => setViewMode('list')}
           className={cn(
-            'h-8 w-8 p-0',
+            'size-8 p-0',
             viewMode === 'list'
-              ? 'bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 hover:text-emerald-300'
-              : 'text-zinc-400 hover:bg-zinc-700 hover:text-zinc-300'
+              ? 'bg-primary/20 text-primary hover:bg-primary/30 hover:text-primary'
+              : 'text-muted-foreground hover:bg-muted hover:text-foreground'
           )}
           title="List View"
         >

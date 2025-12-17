@@ -4,8 +4,10 @@ const BASE_URL = 'https://rickandmortyapi.com/api';
 
 function buildQueryString(filters: CharacterFilters): string {
   const queryParams = new URLSearchParams();
-  if (filters.status) queryParams.append('status', filters.status);
-  if (filters.gender) queryParams.append('gender', filters.gender);
+  if (filters.status)
+    queryParams.append('status', filters.status.toLowerCase());
+  if (filters.gender)
+    queryParams.append('gender', filters.gender.toLowerCase());
   if (filters.name) queryParams.append('name', filters.name);
   if (filters.page) queryParams.append('page', filters.page.toString());
   return queryParams.toString();

@@ -62,7 +62,7 @@ export function Pagination({
         size="icon"
         onClick={() => onPageChange(1)}
         disabled={!canGoPrevious}
-        className="size-9 border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400 disabled:opacity-50"
+        className="size-9 border-border bg-card text-muted-foreground hover:bg-secondary hover:text-primary disabled:opacity-50"
         aria-label="Go to first page"
       >
         <ChevronsLeft className="size-4" />
@@ -74,7 +74,7 @@ export function Pagination({
         size="icon"
         onClick={() => onPageChange(currentPage - 1)}
         disabled={!canGoPrevious}
-        className="size-9 border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400 disabled:opacity-50"
+        className="size-9 border-border bg-card text-muted-foreground hover:bg-secondary hover:text-primary disabled:opacity-50"
         aria-label="Go to previous page"
       >
         <ChevronLeft className="size-4" />
@@ -84,7 +84,10 @@ export function Pagination({
       <div className="flex items-center gap-1">
         {pageNumbers.map((page, index) =>
           page === 'ellipsis' ? (
-            <span key={`ellipsis-${index}`} className="px-2 text-zinc-500">
+            <span
+              key={`ellipsis-${index}`}
+              className="px-2 text-muted-foreground"
+            >
               ...
             </span>
           ) : (
@@ -95,8 +98,8 @@ export function Pagination({
               onClick={() => onPageChange(page)}
               className={
                 currentPage === page
-                  ? 'h-9 min-w-[36px] bg-emerald-600 text-white hover:bg-emerald-700'
-                  : 'h-9 min-w-[36px] border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400'
+                  ? 'h-9 min-w-[36px] bg-primary text-primary-foreground hover:bg-primary/90'
+                  : 'h-9 min-w-[36px] border-border bg-card text-muted-foreground hover:bg-secondary hover:text-primary'
               }
             >
               {page}
@@ -111,7 +114,7 @@ export function Pagination({
         size="icon"
         onClick={() => onPageChange(currentPage + 1)}
         disabled={!canGoNext}
-        className="size-9 border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400 disabled:opacity-50"
+        className="size-9 border-border bg-card text-muted-foreground hover:bg-secondary hover:text-primary disabled:opacity-50"
         aria-label="Go to next page"
       >
         <ChevronRight className="size-4" />
@@ -123,14 +126,14 @@ export function Pagination({
         size="icon"
         onClick={() => onPageChange(totalPages)}
         disabled={!canGoNext}
-        className="size-9 border-zinc-700 bg-zinc-900 text-zinc-400 hover:bg-zinc-800 hover:text-emerald-400 disabled:opacity-50"
+        className="size-9 border-border bg-card text-muted-foreground hover:bg-secondary hover:text-primary disabled:opacity-50"
         aria-label="Go to last page"
       >
         <ChevronsRight className="size-4" />
       </Button>
 
       {/* Page info */}
-      <span className="ml-2 text-sm text-zinc-500">
+      <span className="ml-2 text-sm text-muted-foreground">
         Page {currentPage} of {totalPages}
       </span>
     </div>

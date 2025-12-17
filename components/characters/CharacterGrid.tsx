@@ -6,8 +6,8 @@ import {
   CharacterGridSkeleton,
   CharacterListSkeleton,
 } from './CharacterSkeleton';
-import { useCharacterStore } from '@/stores/character-store';
-import type { Character } from '@/types/rick-and-morty';
+import { useCharacterStore } from '@/stores';
+import type { Character } from '@/types/characters';
 
 interface CharacterGridProps {
   characters: Character[];
@@ -27,12 +27,12 @@ export function CharacterGrid({ characters, isLoading }: CharacterGridProps) {
 
   if (characters.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900/30 py-16">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-border bg-card py-16">
         <div className="mb-4 text-6xl">🛸</div>
-        <h3 className="mb-2 text-xl font-semibold text-zinc-300">
+        <h3 className="mb-2 text-xl font-semibold text-foreground">
           No Characters Found
         </h3>
-        <p className="text-zinc-500">
+        <p className="text-muted-foreground">
           Try adjusting your filters or search for a different dimension.
         </p>
       </div>

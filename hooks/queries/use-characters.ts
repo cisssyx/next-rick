@@ -18,6 +18,9 @@ export function useCharacters({
     queryKey: queryKeys.characters.list(filters),
     queryFn: () => fetchCharacters(filters),
     initialData,
-    staleTime: 1000 * 60 * 5,
+    initialDataUpdatedAt: Date.now(),
+    staleTime: 0,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
   });
 }

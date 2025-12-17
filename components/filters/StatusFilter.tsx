@@ -28,15 +28,15 @@ export function StatusFilter({ value, onChange }: StatusFilterProps) {
 
   return (
     <Select value={value || 'all'} onValueChange={handleChange}>
-      <SelectTrigger className="w-[180px] border-zinc-700 bg-zinc-900 text-zinc-100">
+      <SelectTrigger className="w-[180px] border-border bg-background text-foreground">
         <SelectValue placeholder="Select status" />
       </SelectTrigger>
-      <SelectContent className="border-zinc-700 bg-zinc-900">
+      <SelectContent className="border-border bg-popover">
         {STATUS_OPTIONS.map((option) => (
           <SelectItem
             key={option.value}
             value={option.value}
-            className="text-zinc-100 focus:bg-zinc-800 focus:text-emerald-400"
+            className="text-foreground focus:bg-accent focus:text-accent-foreground"
           >
             {option.label}
           </SelectItem>
