@@ -1,4 +1,4 @@
-import { Character, CharacterGender, CharacterStatus } from "./characters";
+import { Character, CharacterGender, CharacterStatus } from './characters';
 
 export interface ApiMeta {
   count: number;

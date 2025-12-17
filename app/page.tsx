@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { fetchCharacters } from '@/services/api/character-api';
 import { CharacterFilters } from '@/types/api-types';
-import { CharactersContent } from '@/components/characters/CharactersContent';
+import { CharactersContent } from '@/components/characters';
 import { CharacterGridSkeleton } from '@/components/characters';
 
 interface HomePageProps {
@@ -50,7 +50,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       {/* Main Content */}
       <main className="container mx-auto px-4 py-6">
         <Suspense fallback={<CharacterGridSkeleton />}>
-          <CharactersContent initialData={initialData} />
+          <CharactersContent
+            initialData={initialData}
+            initialFilters={filters}
+          />
         </Suspense>
       </main>
 

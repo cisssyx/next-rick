@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
-import type { Character } from '@/types/rick-and-morty';
+import type { Character } from '@/types/characters';
 import { cn } from '@/lib/utils';
 
 interface CharacterListItemProps {

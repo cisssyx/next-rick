@@ -19,8 +19,7 @@ export function useCharacters({
     queryFn: () => fetchCharacters(filters),
     initialData,
     initialDataUpdatedAt: Date.now(),
-    staleTime: 0,
-    refetchOnMount: false,
+    staleTime: 1000 * 60,
     refetchOnWindowFocus: false,
   });
 }

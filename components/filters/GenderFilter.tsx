@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { CharacterGender } from '@/types/rick-and-morty';
+import type { CharacterGender } from '@/types/characters';
 
 interface GenderFilterProps {
   value: string;

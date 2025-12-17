@@ -7,7 +7,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import type { CharacterStatus } from '@/types/rick-and-morty';
+import type { CharacterStatus } from '@/types/characters';
 
 interface StatusFilterProps {
   value: string;

@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useQueryState, parseAsString, parseAsInteger } from 'nuqs';
 import { useCharacters } from '@/hooks/queries/use-characters';
 import { CharacterApiResponse, CharacterFilters } from '@/types/api-types';
@@ -10,9 +11,13 @@ import { Pagination } from '@/components/Pagination';
 
 interface CharactersContentProps {
   initialData: CharacterApiResponse;
+  initialFilters: CharacterFilters;
 }
 
-export function CharactersContent({ initialData }: CharactersContentProps) {
+export function CharactersContent({
+  initialData,
+  initialFilters,
+}: CharactersContentProps) {
   const [status, setStatus] = useQueryState(
     'status',
     parseAsString.withDefault('').withOptions({ shallow: false })
@@ -34,12 +39,21 @@ export function CharactersContent({ initialData }: CharactersContentProps) {
     page: page || 1,
   };
 
-  const { data } = useCharacters({
+  const filtersMatch = useMemo(() => {
+    return (
+      currentFilters.status === initialFilters.status &&
+      currentFilters.gender === initialFilters.gender &&
+      currentFilters.page === initialFilters.page
+    );
+  }, [currentFilters, initialFilters]);
+
+  const { data, isFetching } = useCharacters({
     filters: currentFilters,
-    initialData,
+    initialData: filtersMatch ? initialData : undefined,
   });
 
-  const characters = data ?? initialData;
+  const characters = data ?? (filtersMatch ? initialData : undefined);
+  const isLoading = isFetching || !characters;
 
   const handleStatusChange = (value: CharacterStatus | '') => {
     setStatus(value || null);
@@ -75,9 +89,12 @@ export function CharactersContent({ initialData }: CharactersContentProps) {
         hasActiveFilters={hasActiveFilters}
       />
 
-      <CharacterGrid characters={characters.results} isLoading={false} />
+      <CharacterGrid
+        characters={characters?.results ?? []}
+        isLoading={isLoading}
+      />
 
-      {characters.info.pages > 1 && (
+      {characters && characters.info.pages > 1 && (
         <Pagination
           currentPage={page}
           totalPages={characters.info.pages}
