@@ -5,6 +5,7 @@ import { CharacterStore, CharacterStoreState } from './types';
 const initialState: CharacterStoreState = {
   selectedCharacters: [],
   favoriteIds: [],
+  viewMode: 'grid',
   _hasHydrated: false,
 };
 
@@ -12,13 +13,12 @@ export const useCharacterStore = create<CharacterStore>()(
   devtools(
     persist(
       (set) => ({
-        //Init state
         ...initialState,
 
-        //Hydration
         setHasHydrated: (hasHydrated) => set({ _hasHydrated: hasHydrated }),
 
-        //Actions
+        setViewMode: (mode) => set({ viewMode: mode }, false, 'setViewMode'),
+
         toggleCharacterSelection: (character) =>
           set(
             (state) => {
@@ -52,11 +52,10 @@ export const useCharacterStore = create<CharacterStore>()(
         name: 'character-store',
         partialize: (state) => ({
           favoriteIds: state.favoriteIds,
+          viewMode: state.viewMode,
         }),
         onRehydrateStorage: () => (state) => {
-          if (state?._hasHydrated) {
-            state.setHasHydrated(true);
-          }
+          state?.setHasHydrated(true);
         },
       }
     ),
